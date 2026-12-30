@@ -152,6 +152,8 @@ The same JSON format works for both `MATH1011` and `COSC1011` and accepts every 
 
 Inside the TUI, press **`A`** or click **Submit Answers [A]** in the bottom bar to pick a local JSON answers file and batch-submit it across the loaded course (the same engine as `submit-answers`). Progress, correct counts, failed keys, completion marks, and the open unit refresh automatically.
 
+The picker shows detected answer files in the current working directory — including `answers.json`, `blank_answers.json`, and per-course files such as `math1011_answers.json` / `cosc1011_answers.json` (or any `*answers*.json`) — so both `MATH1011` and `COSC1011` can be targeted from the same tool. Choose a detected file or use **Custom / browse...** to enter any path manually, including a blank `.json` you filled in.
+
 ## Security & Privacy
 
 - Session cookies are stored locally in `~/.config/edx-tui/sessions.json` with `0600` permissions.

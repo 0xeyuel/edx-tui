@@ -418,6 +418,12 @@ ModalScreen {
     margin-bottom: 1;
 }
 
+#answers-list {
+    height: 8;
+    border: round $accent;
+    background: $surface-darken-1;
+}
+
 #login-error, #answers-status {
     color: $error;
     margin: 1 0;

@@ -614,26 +614,31 @@ class ProgressModal(ModalScreen[None]):
 
 
 class AnswersFileModal(ModalScreen[str | None]):
-    """Prompt for a local JSON answers file to submit across the loaded course."""
+    """Pick or enter a local JSON answers file to submit across the loaded course."""
 
     BINDINGS = [("escape", "cancel", "Cancel")]
 
-    def __init__(self, default_path: str = "answers.json") -> None:
+    def __init__(self, default_path: str = "answers.json", files: list[str] | None = None) -> None:
         super().__init__()
         self.default_path = default_path
+        self.files = list(files or [])
 
     def compose(self) -> ComposeResult:
         with Vertical(id="answers-dialog"):
             yield Static("Submit Answers from JSON", id="login-title")
             yield Static(
-                "Enter a JSON file mapping block IDs/prefixes to answers. Supports radio, checkbox, "
-                "dropdown/matching, text, drag-and-drop-v2, open-response (ORA), and discussion comments "
-                "(use \"random\" for random supportive comments like Yes / Very good).",
+                "Pick an answer file or enter its path. Supports radio, checkbox, dropdown/matching, text, "
+                "drag-and-drop-v2, open-response (ORA), and discussion comments (use \"random\" for random "
+                "supportive comments like Yes / Very good).",
                 classes="video-meta",
             )
+            yield Label("Detected answers files")
+            items = [ListItem(Label(path), name=path) for path in self.files]
+            items.append(ListItem(Label("Custom / browse..."), name=""))
+            yield ListView(*items, id="answers-list")
             yield Label("Answers JSON path")
             yield Input(
-                value=self.default_path,
+                value=self.default_path if not self.files else self.files[0],
                 placeholder="answers.json",
                 id="input-answers-path",
             )
@@ -643,12 +648,17 @@ class AnswersFileModal(ModalScreen[str | None]):
                 yield Button("Submit Answers", variant="primary", id="btn-answers-submit")
 
     def on_mount(self) -> None:
-        inp = self.query_one("#input-answers-path", Input)
-        inp.focus()
-        inp.cursor_position = len(inp.value)
+        self.query_one("#answers-list", ListView).focus()
 
     def action_cancel(self) -> None:
         self.dismiss(None)
+
+    @on(ListView.Selected, "#answers-list")
+    def _pick_file(self, event: ListView.Selected) -> None:
+        name = event.item.name or ""
+        inp = self.query_one("#input-answers-path", Input)
+        inp.value = name
+        self.query_one("#btn-answers-submit", Button).focus()
 
     @on(Button.Pressed, "#btn-answers-cancel")
     def _cancel(self) -> None:

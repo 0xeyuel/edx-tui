@@ -299,3 +299,54 @@ async def test_tui_submit_answers_from_json_button(tmp_path: Path) -> None:
         assert not isinstance(app.screen, AnswersFileModal)
 
     await client.close()
+
+
+@pytest.mark.asyncio
+async def test_tui_answers_picker_lists_json_files_in_cwd(tmp_path: Path, monkeypatch) -> None:
+    import os
+
+    from textual.widgets import Button, Input, ListView
+
+    from edx_tui.tui.widgets import AnswersFileModal
+
+    (tmp_path / "math1011_answers.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "cosc1011_answers.json").write_text("{}", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+
+    transport, calls = make_mock_transport()
+    store = SessionStore(config_dir=tmp_path / "cfg_picker")
+    client = OpenEdxClient(LMS, store=store, transport=transport)
+    await client.login("student@hu.edu.et", "secret123")
+
+    target = parse_edx_target(f"https://apps.lms.courses.hu.edu.et/learning/course/{CID}/{SEQ_ID}/{VERT2_ID}")
+    app = EdxTuiApp(target, client=client)
+
+    async with app.run_test(size=(140, 44)) as pilot:
+        await pilot.pause(0.25)
+        candidates = app._answer_candidates()
+        assert any(p.endswith("math1011_answers.json") for p in candidates)
+        assert any(p.endswith("cosc1011_answers.json") for p in candidates)
+
+        await pilot.click("#btn-answers-file")
+        await pilot.pause(0.1)
+        assert isinstance(app.screen, AnswersFileModal)
+        list_view = app.screen.query_one("#answers-list", ListView)
+        names = [item.name for item in list_view.children]
+        assert any(n.endswith("math1011_answers.json") for n in names)
+        assert any(n.endswith("cosc1011_answers.json") for n in names)
+        assert names[-1] == ""  # Custom / browse...
+        current_value = app.screen.query_one("#input-answers-path", Input).value
+        assert current_value.endswith("math1011_answers.json")
+
+        # Select a detection entry in the list -> input updates
+        list_view.focus()
+        await pilot.pause(0.1)
+        await pilot.press("down")
+        await pilot.press("enter")
+        await pilot.pause(0.05)
+        assert app.screen.query_one("#input-answers-path", Input).value.endswith("cosc1011_answers.json")
+
+        await pilot.press("escape")
+        await pilot.pause(0.1)
+
+    await client.close()

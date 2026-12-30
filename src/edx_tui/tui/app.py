@@ -918,12 +918,32 @@ class EdxTuiApp(App[None]):
                 return name
         return "answers.json"
 
+    def _answer_candidates(self) -> list[str]:
+        """Detected JSON answer files in the current working directory."""
+        cwd = Path.cwd()
+        paths: list[str] = []
+        for name in (
+            "answers.json",
+            "blank_answers.json",
+            "math1011_answers.json",
+            "cosc1011_answers.json",
+            "math1011_blank_answers.json",
+            "cosc1011_blank_answers.json",
+        ):
+            p = cwd / name
+            if p.is_file() and str(p) not in paths:
+                paths.append(str(p))
+        for p in sorted(cwd.glob("*answers*.json")):
+            if p.is_file() and not p.name.startswith(".") and str(p) not in paths:
+                paths.append(str(p))
+        return paths[:20]
+
     def action_submit_answers_file(self) -> None:
         if not self.outline:
             self.notify("Load a course first before submitting answers.", severity="warning")
             return
         self.push_screen(
-            AnswersFileModal(self._default_answers_path()),
+            AnswersFileModal(self._default_answers_path(), self._answer_candidates()),
             callback=self._on_answers_file_picked,
         )
 
