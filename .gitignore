@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Local user data / answers
+answers.json
+blank_answers.json
+*_questions.md
+sessions.json
+state.json
+
+# OS / editor
+.DS_Store
+*.swp
