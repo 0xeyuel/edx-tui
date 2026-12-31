@@ -222,7 +222,7 @@ async def _cmd_check(target_str: str | None, host: str) -> int:
 def _build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="edx-tui",
-        description="Take Open edX courses (Hawassa University LMS or any Open edX site) right in your terminal.",
+        description="Take Open edX courses (e-SHE or any Open edX site) right in your terminal.",
     )
     parser.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
 

@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "edx-tui"
 version = "0.1.0"
-description = "Interactive terminal client (TUI + CLI) for taking Open edX courses (built for Hawassa University LMS and any Open edX instance)"
+description = "Interactive terminal client (TUI + CLI) for taking Open edX courses (built for e-SHE and any Open edX instance)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

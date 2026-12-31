@@ -29,7 +29,7 @@ class LoginModal(ModalScreen[UserInfo | None]):
             with TabbedContent(id="login-tabs"):
                 with TabPane("From Browser (SSO)", id="tab-browser"):
                     yield Static(
-                        f"Recommended for SSO / Cognito logins (like Hawassa University).\n"
+                        f"Recommended for SSO / Cognito logins.\n"
                         f"Imports your already-signed-in {self.client.host} session from Chromium/Chrome/Brave/Firefox.",
                         classes="video-meta",
                     )

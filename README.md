@@ -1,16 +1,15 @@
 # edx-tui
 
-**A fast, lightweight terminal client (TUI + CLI) for learning on Open edX — built for e-SHE students at Hawassa University and compatible with any Open edX instance.**
+**A fast, lightweight terminal client (TUI + CLI) for learning on Open edX — built for e-SHE students and compatible with any Open edX instance.**
 
-If you study through **e-SHE (Ethiopian Sustainable Higher Education)** and use the Hawassa University Open edX portal, `edx-tui` lets you read lessons, stream PDFs and videos, answer quizzes, track progress, and manage your courses entirely from the terminal — with far less RAM, CPU, and bandwidth than keeping the LMS open in a browser.
+If you study through **e-SHE (Ethiopian Sustainable Higher Education)** and use an Open edX portal, `edx-tui` lets you read lessons, stream PDFs and videos, answer quizzes, track progress, and manage your courses entirely from the terminal — with far less RAM, CPU, and bandwidth than keeping the LMS open in a browser.
 
 > **Official websites**
-> - **e-SHE / Hawassa University learning portal:** <https://lms.courses.hu.edu.et/>
+> - **e-SHE learning portal:** <https://lms.courses.hu.edu.et/>
 > - **e-SHE web app:** <https://apps.lms.courses.hu.edu.et/>
-> - **Hawassa University:** <https://www.hu.edu.et/>
 > - **Ethiopian Ministry of Education:** <https://moe.gov.et/>
 >
-> `edx-tui` is an independent, unofficial open-source client. It is not affiliated with, endorsed by, or operated by e-SHE, Hawassa University, the Ministry of Education, or Open edX.
+> `edx-tui` is an independent, unofficial open-source client. It is not affiliated with, endorsed by, or operated by e-SHE, the Ministry of Education, or Open edX.
 
 ## Why it helps e-SHE learners
 
@@ -28,9 +27,8 @@ Many e-SHE courses are delivered on Open edX with heavy web pages, large PDFs, l
 
 | Resource | Link |
 | --- | --- |
-| e-SHE / Hawassa University LMS (Open edX) | <https://lms.courses.hu.edu.et/> |
+| e-SHE LMS (Open edX) | <https://lms.courses.hu.edu.et/> |
 | e-SHE learning web app | <https://apps.lms.courses.hu.edu.et/> |
-| Hawassa University | <https://www.hu.edu.et/> |
 | Ethiopian Ministry of Education | <https://moe.gov.et/> |
 
 > The LMS host is sometimes reachable only from the campus network or VPN. If login reports a connection timeout, check your network/VPN and verify the portal is reachable in a browser first.
